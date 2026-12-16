@@ -33,6 +33,11 @@ for _mod in (explain_mod, registry):
 MODELS_DIR = Path(os.environ.get("IMDB_MODELS_DIR", ROOT / "models"))
 RESULTS_DIR = ROOT / "results"
 POS_RGB, NEG_RGB = "37, 99, 235", "234, 88, 12"  # blue / orange: safe for colour blindness
+SOURCE_NOTE = {
+    "hf": "the official IMDB test split",
+    "stanford": "the official IMDB test split",
+    "csv": "a random half of the 50,000 reviews, not the official split; see the README",
+}
 LEDE_NAMES = {
     "tfidf-logreg": "a classic TF-IDF model",
     "bilstm": "a BiLSTM",
@@ -305,7 +310,8 @@ def compare_view(models: dict, text: str) -> None:
     labels = {k: p >= 0.5 for k, p in probs.items()}
     if len(set(labels.values())) == 1:
         verdict = "positive" if next(iter(labels.values())) else "negative"
-        st.success(f"All {len(models)} models agree: **{verdict}**.")
+        who = "Both models agree" if len(models) == 2 else f"All {len(models)} models agree"
+        st.success(f"{who}: **{verdict}**.")
     else:
         st.warning("The models disagree on this review. Mixed or sarcastic reviews often do this.")
     cols = st.columns(len(models), gap="medium")
@@ -345,7 +351,8 @@ def report_view(models: dict) -> None:
     data = any_m.get("data", {})
     st.markdown(
         f"Scores on **{data.get('test', {}).get('rows', 0):,}** held-out reviews "
-        f"(data source: `{data.get('source', '?')}`). Accuracy comes with a 95% bootstrap "
+        f"({SOURCE_NOTE.get(data.get('source'), 'source: ' + str(data.get('source')))}). "
+        "Accuracy comes with a 95% bootstrap "
         "interval; ECE is the calibration error (lower is better)."
     )
     rows = []

@@ -181,6 +181,10 @@ MODEL_CARD.md          intended use, limitations and bias
   `C`, early stopping and picking the best epoch. The test set is used once, at the end.
 - **Cleaning.** HTML line breaks and tags are stripped; case and punctuation are kept
   (exclamation marks carry sentiment; DistilBERT lowercases internally).
+- **Tried and dropped: negation marking.** Prefixing the three words after "not", "never"
+  and similar with `NOT_` (Pang et al., 2002) lowered validation accuracy by 0.2 to 0.4
+  points here, and "Not a bad film at all, I was never bored" still came out negative, so
+  the baseline uses plain word pairs, which already contain "not bad".
 - **The baseline file is small** because the fitted vectoriser's list of pruned terms
   (`stop_words_`), which would add hundreds of MB, is dropped before saving.
 - **LSTM weights are stored in float16** (half the size; probabilities move by under 0.001).
@@ -190,6 +194,7 @@ MODEL_CARD.md          intended use, limitations and bias
 
 - Maas, A. et al. (2011). *Learning Word Vectors for Sentiment Analysis.* ACL.
 - Wang, S. and Manning, C. (2012). *Baselines and Bigrams: Simple, Good Sentiment and Topic Classification.* ACL.
+- Pang, B., Lee, L. and Vaithyanathan, S. (2002). *Thumbs up? Sentiment Classification using Machine Learning Techniques.* EMNLP.
 - Sanh, V. et al. (2019). *DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter.* arXiv:1910.01108.
 - Sun, C. et al. (2019). *How to Fine-Tune BERT for Text Classification?* CCL.
 - Sundararajan, M. et al. (2017). *Axiomatic Attribution for Deep Networks.* ICML.
