@@ -143,7 +143,9 @@ exp.top(3)  # [(word, score), ...]
 ## Put your fine-tuned DistilBERT in the demo
 
 DistilBERT is about 255 MB, too big for the repository. To use it in a deployed app,
-upload `models/distilbert` to a model repository on the Hugging Face Hub and set the
+upload `models/distilbert` to a model repository on the Hugging Face Hub
+(`huggingface-cli login`, then
+`huggingface-cli upload your-hf-username/distilbert-imdb-sentiment models/distilbert`) and set the
 `IMDB_DISTILBERT` secret (in Streamlit Cloud: *App settings → Secrets*):
 
 ```toml
@@ -169,6 +171,7 @@ app/streamlit_app.py   Review Lens demo
 models/                bundled baseline and BiLSTM (DistilBERT stays local)
 results/               metrics, report and figures
 docs/design-review.md  critique of the app's design and accessibility
+MODEL_CARD.md          intended use, limitations and bias
 ```
 
 ## Design notes
@@ -189,6 +192,11 @@ docs/design-review.md  critique of the app's design and accessibility
 - Sanh, V. et al. (2019). *DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter.* arXiv:1910.01108.
 - Sun, C. et al. (2019). *How to Fine-Tune BERT for Text Classification?* CCL.
 - Sundararajan, M. et al. (2017). *Axiomatic Attribution for Deep Networks.* ICML.
+
+## Limitations
+
+Sarcasm, negated negative words ("not bad at all") and very long reviews trip up the bundled
+models; [`MODEL_CARD.md`](MODEL_CARD.md) lists what the models are and are not fit for.
 
 ## Licence
 
