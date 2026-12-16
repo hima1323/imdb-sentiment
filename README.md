@@ -20,6 +20,10 @@ slices), explains every prediction word by word, and ships a demo app, **Review 
 
 **Live demo: [imdb-review-lens.streamlit.app](https://imdb-review-lens.streamlit.app)** (runs the baseline and the BiLSTM; the app sleeps when idle, so the first visit takes a minute to wake it).
 
+![Review Lens shading each word of a mixed review by how much it pushed the BiLSTM towards positive or negative](results/figures/app_explanation.png)
+
+*A mixed review in Review Lens: "drags" and "clumsy" pull towards negative, "but", "moving" and "yet" pull back, and the BiLSTM lands on positive (p = 0.90).*
+
 ## Results
 
 Measured in this repository on a CPU (the numbers in `results/`), on 24,791 held-out reviews:
