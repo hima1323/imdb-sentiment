@@ -33,6 +33,11 @@ for _mod in (explain_mod, registry):
 MODELS_DIR = Path(os.environ.get("IMDB_MODELS_DIR", ROOT / "models"))
 RESULTS_DIR = ROOT / "results"
 POS_RGB, NEG_RGB = "37, 99, 235", "234, 88, 12"  # blue / orange: safe for colour blindness
+LEDE_NAMES = {
+    "tfidf-logreg": "a classic TF-IDF model",
+    "bilstm": "a BiLSTM",
+    "distilbert": "a fine-tuned DistilBERT",
+}
 SHORT = {"tfidf-logreg": "TF-IDF + LogReg", "bilstm": "BiLSTM", "distilbert": "DistilBERT"}
 ABOUT = {
     "tfidf-logreg": "Word and word-pair counts, weighted by TF-IDF, fed to logistic "
@@ -185,7 +190,13 @@ def legend_html(method: str) -> str:
 <span>Shade = strength ({what}). Hover a word for its score.</span></div>"""
 
 
-def top_words_chart(text: str, words, scores, k: int = 12):
+AXIS_TITLE = {
+    "ig": "integrated-gradients score (log-odds units)",
+    "occlusion": "drop in p(positive) when the word is removed",
+}
+
+
+def top_words_chart(text: str, words, scores, method: str = "occlusion", k: int = 12):
     import plotly.graph_objects as go
 
     if len(scores) == 0:
@@ -206,7 +217,7 @@ def top_words_chart(text: str, words, scores, k: int = 12):
     fig.update_layout(
         height=34 * len(vals) + 60,
         margin=dict(l=8, r=8, t=8, b=30),
-        xaxis_title="effect on p(positive)",
+        xaxis_title=AXIS_TITLE.get(method, "score"),
         showlegend=False,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -256,7 +267,7 @@ def analyse_view(models: dict, text: str) -> None:
 
     c1, c2 = st.columns([3, 2], gap="large")
     with c1:
-        fig = top_words_chart(text, words, scores)
+        fig = top_words_chart(text, words, scores, method)
         if fig is not None:
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     with c2:
@@ -398,9 +409,11 @@ def main() -> None:
 
     st.markdown('<div class="eyebrow">IMDB sentiment analysis</div>', unsafe_allow_html=True)
     st.title("Review Lens")
+    names = [LEDE_NAMES[k] for k in models if k in LEDE_NAMES] or ["Each model"]
+    who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
     st.markdown(
-        '<p class="lede">Paste a film review. A classic TF-IDF model, a BiLSTM and a fine-tuned '
-        "DistilBERT each give a verdict, and show which words moved them.</p>",
+        f'<p class="lede">Paste a film review. {who[0].upper() + who[1:]} each give a verdict, '
+        "and show which words moved them.</p>",
         unsafe_allow_html=True,
     )
     if not models:

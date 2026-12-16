@@ -1,5 +1,6 @@
 # IMDB sentiment analysis: from TF-IDF to DistilBERT
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://imdb-review-lens.streamlit.app)
 [![CI](https://github.com/hima1323/imdb-sentiment/actions/workflows/ci.yml/badge.svg)](https://github.com/hima1323/imdb-sentiment/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -17,7 +18,7 @@ Three generations of NLP on one classic task, the
 The project compares them properly (bootstrap intervals, McNemar tests, calibration, error
 slices), explains every prediction word by word, and ships a demo app, **Review Lens**.
 
-<!-- DEMO-LINK -->
+**Live demo: [imdb-review-lens.streamlit.app](https://imdb-review-lens.streamlit.app)** (runs the baseline and the BiLSTM; the app sleeps when idle, so the first visit takes a minute to wake it).
 
 ## Results
 
