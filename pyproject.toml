@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imdb-sentiment"
+version = "1.0.0"
+description = "Sentiment analysis on IMDB movie reviews: TF-IDF + logistic regression vs BiLSTM vs fine-tuned DistilBERT, with evaluation, explainability and a demo app."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Himanshu Patel" }]
+keywords = ["nlp", "sentiment-analysis", "imdb", "distilbert", "lstm", "explainability"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+# Neural models (LSTM and DistilBERT). Install a CUDA build of torch on a GPU machine.
+neural = ["torch>=2.1", "transformers>=4.40"]
+# Official IMDB split from the Hugging Face Hub.
+data = ["datasets>=2.18"]
+app = ["streamlit>=1.50", "plotly>=5.20"]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=8", "ruff>=0.5"]
+all = ["imdb-sentiment[neural,data,app,plots,dev]"]
+
+[project.scripts]
+imdb-sentiment = "imdb_sentiment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["neural: needs torch and transformers"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

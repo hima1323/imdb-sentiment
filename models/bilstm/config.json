@@ -1,0 +1,39 @@
+{
+  "config": {
+    "vocab_size": 40000,
+    "embed_dim": 200,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "dropout": 0.4,
+    "max_len": 400,
+    "min_freq": 2
+  },
+  "info": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4971,
+        "val_accuracy": 0.8532
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.2499,
+        "val_accuracy": 0.8798
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.1514,
+        "val_accuracy": 0.8866
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1042,
+        "val_accuracy": 0.8879
+      }
+    ],
+    "best_val_accuracy": 0.8879,
+    "device": "cpu",
+    "train_seconds": 2089.3,
+    "parameters": 8338433
+  }
+}
